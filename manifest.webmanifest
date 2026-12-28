@@ -1,10 +1,32 @@
 {
+  "id": "/behocvui/",
   "name": "Bé học vui",
   "short_name": "Bé học vui",
+  "description": "Học màu sắc, số, con vật, xe cộ, trái cây bằng tiếng Việt và tiếng Anh",
   "lang": "vi",
-  "start_url": "./",
+  "start_url": "/behocvui/",
+  "scope": "/behocvui/",
   "display": "standalone",
   "background_color": "#8ed8f8",
   "theme_color": "#8ed8f8",
-  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

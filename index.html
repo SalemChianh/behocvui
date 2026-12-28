@@ -5,8 +5,8 @@
 <title>Bé học vui</title>
 <meta name="description" content="Ứng dụng học song ngữ Việt - Anh cho trẻ mầm non: màu sắc, số đếm 1 đến 10, con vật, xe cộ, công chúa và trái cây, có giọng đọc và hình minh họa dễ thương. Bé lật thẻ hình, chạm để đếm và chơi 10 trò chơi (đua xe, thay đồ công chúa, nghe chọn hình, đố con vật, đếm, tìm bóng, bóng bay, lật thẻ) có nhạc và âm thanh. Preschool flashcards and mini games with music in Vietnamese and English.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8ed8f8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
@@ -38,7 +38,7 @@ header h1,header h2{flex:1;font-size:clamp(26px,5vw,40px);font-weight:800;line-h
 <body>
 
 <style>
-#home{overflow-y:auto}
+#home{overflow-y:auto}#full[hidden]{display:none}
 #home .in{flex:1 0 auto;display:flex;flex-direction:column;position:relative;isolation:isolate}
 .sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
 .tiles{width:100%;max-width:960px;margin:6px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -65,7 +65,7 @@ header h1,header h2{flex:1;font-size:clamp(26px,5vw,40px);font-weight:800;line-h
     <path d="M-600 640Q-100 470 330 610T1000 560t700 60v300h-2300z" style="fill:var(--hill)"/>
     <path d="M-600 740Q100 620 520 710t1100-20v300h-2300z" style="fill:var(--hill2)"/>
   </svg>
-  <header><h1>Bé học vui</h1><button class="round music" aria-label="Nhạc nền"></button><div class="stars" id="total" aria-label="Số ngôi sao của bé"></div><div class="seg" id="lang" role="group" aria-label="Ngôn ngữ đọc"><button data-l="v">Việt</button><button data-l="e">Anh</button><button data-l="b">Cả hai</button></div></header>
+  <header><h1>Bé học vui</h1><button class="round music" aria-label="Nhạc nền"></button><div class="stars" id="total" aria-label="Số ngôi sao của bé"></div><div class="seg" id="lang" role="group" aria-label="Ngôn ngữ đọc"><button data-l="v">Việt</button><button data-l="e">Anh</button><button data-l="b">Cả hai</button></div><button class="round" id="full" aria-label="Toàn màn hình" hidden></button></header>
   <div class="tiles" id="tiles"></div>
   <div class="zoo" id="zoo"></div></div>
   <details class="foot"><summary>Dành cho ba mẹ</summary><div>
@@ -170,7 +170,7 @@ header h1,header h2{flex:1;font-size:clamp(26px,5vw,40px);font-weight:800;line-h
 {
 const $ = id => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
 const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const I = { home: icon('M4 11l8-7 8 7v9h-5v-6H9v6H4z'), prev: icon('M15 5l-7 7 7 7'), next: icon('M9 5l7 7-7 7'), play: icon('M8 5l11 7-11 7z'), pause: icon('M8 5v14M16 5v14'), note: icon('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'), say: icon('M4 9v6h4l5 4V5L8 9zM16.500 9q2 3 0 6M19 6.500q4 5.500 0 11') };
+const I = { home: icon('M4 11l8-7 8 7v9h-5v-6H9v6H4z'), prev: icon('M15 5l-7 7 7 7'), next: icon('M9 5l7 7-7 7'), play: icon('M8 5l11 7-11 7z'), pause: icon('M8 5v14M16 5v14'), full: icon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'), note: icon('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'), say: icon('M4 9v6h4l5 4V5L8 9zM16.500 9q2 3 0 6M19 6.500q4 5.500 0 11') };
 const STAR = c => `<svg class="star ${c || ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.700 7.200.7-5.400 4.900 1.600 7.200L12 17.800l-6.400 3.700 1.600-7.200L1.800 9.400 9 8.700z"/></svg>`;
 const TOP = { mau: { vi: 'Màu sắc', en: 'Colors', hash: 'mau-sac' }, so: { vi: 'Số đếm', en: 'Numbers', hash: 'so-dem' }, vat: { vi: 'Con vật', en: 'Animals', hash: 'con-vat' }, xe: { vi: 'Xe cộ', en: 'Vehicles', hash: 'xe-co' }, cong: { vi: 'Công chúa', en: 'Princess', hash: 'cong-chua' }, trai: { vi: 'Trái cây', en: 'Fruits', hash: 'trai-cay' } };
 const NUMC = ['#ff6f7d', '#ff9a33', '#3dbb8b', '#4a94e8', '#7a5be0', '#ff77b0', '#2aa7b8', '#e8663a', '#8a5bd0', '#3f9e4a'];
@@ -244,6 +244,12 @@ document.addEventListener('click', ev => { const b = ev.target.closest('button')
 all('.back').forEach(b => { b.innerHTML = I.prev; b.onclick = () => go('tro-choi') });
 all('.home').forEach(b => { b.innerHTML = I.home; b.onclick = () => go('') });
 $('prev').innerHTML = I.prev; $('next').innerHTML = I.next; $('auto').innerHTML = I.play;
+
+// Nút toàn màn hình: ẩn khi app đã mở từ màn hình chính hoặc máy không hỗ trợ (iPhone)
+$('full').innerHTML = I.full;
+const bare = () => $('full').hidden = !document.fullscreenEnabled || !!document.fullscreenElement || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+bare(); document.addEventListener('fullscreenchange', bare);
+$('full').onclick = () => { const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); p && p.catch(() => {}) };
 
 // ---- Thẻ học ----
 let topic, cur = -1, auto = false;
@@ -502,5 +508,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { set
 route();
 }
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {})</script>
 </body>
 </html>
