@@ -6,7 +6,7 @@
 
 ## Nội dung
 
-- **5 chủ đề:** màu sắc, số đếm 1 đến 10, con vật, xe cộ, công chúa
+- **6 chủ đề:** 10 màu sắc, số đếm 1 đến 10, 32 con vật, 12 loại xe, 12 thẻ công chúa, 16 loại trái cây
 - **10 trò chơi:** Đua xe, Thay đồ, Nghe và chọn, Đố bé, Bé tập đếm, Tìm bóng, Bóng bay, Hình nào khác?, Thứ tự số, Lật thẻ
 - Chọn đọc tiếng Việt, tiếng Anh hoặc cả hai
 - Không quảng cáo, không cần tài khoản. Số sao và lựa chọn của bé chỉ lưu trong trình duyệt trên thiết bị đang dùng.
