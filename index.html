@@ -261,7 +261,7 @@ function openLearn(t) {
   $('cards').scrollLeft = 0; setAuto(false); show(0);
 }
 const lead = m => topic === 'xe' ? [[0, fx('xe', m.id)]] : topic === 'cong' || topic === 'trai' ? [[0, fx(topic === 'cong' ? 'magic' : 'pop')]] : []; // tiếng xe, tiếng lấp lánh
-const lines = (c, m, ls) => ls.flatMap(l => { const b = c.querySelector(`[data-l=${l}]`); return [[topic, m.id + '.' + l, b], [topic, m.id + '.s' + l, b]] });
+const lines = (c, m, ls) => ls.flatMap(l => { const b = c.querySelector(`[data-l=${l}]`); return [[topic, m.id + '.' + l, b]] }); // chỉ đọc tên, không đọc cả câu
 async function show(i) {
   if (i === cur) return; cur = i;
   all('button', $('strip')).forEach((b, k) => { b.setAttribute('aria-current', k === i); if (k === i) $('strip').scrollLeft = b.offsetLeft - $('strip').offsetLeft - $('strip').clientWidth / 2 + 27 });
@@ -288,7 +288,7 @@ $('cards').onclick = ev => {
   const H = all('.herd button', c); if (H.every(x => x.querySelector('em'))) H.forEach(x => x.querySelector('em').remove());
   if (b.querySelector('em')) return hop(b);
   const n = H.filter(x => x.querySelector('em')).length + 1; fx('note', n - 1); b.insertAdjacentHTML('beforeend', `<em>${n}</em>`); hop(b);
-  say([[0, 200], ...langs().map(l => ['so', n + '.' + l]), ...(n === H.length ? langs().map(l => ['so', m.id + '.s' + l]) : [])]);
+  say([[0, 200], ...langs().map(l => ['so', n + '.' + l])]);
 };
 addEventListener('keydown', ev => { if ($('learn').hidden) return; if (ev.key === 'ArrowRight') $('next').click(); if (ev.key === 'ArrowLeft') $('prev').click() });
 
@@ -338,12 +338,12 @@ const some = (t, m, n, L = items[t]) => shuffle([m, ...shuffle(L.filter(x => x !
 const ASK = {
   dua: (t, m, n) => ({ ...ASK.nghe(t, m, n), top: `<div class="track"><span class="flag"></span><span class="racer" style="--at:${G.i / G.q.length}">${ART(mem.car || 'xedua')}</span></div>` }),
   nghe: (t, m, n) => ({ q: whereIs(t, m), line: langs().map(l => [t, m.id + '.q' + l]), o: some(t, m, n) }),
-  do: (t, m, n) => ({ q: PLAY['d-' + m.id], line: said('d-' + m.id), o: some(t, m, n), after: langs().map(l => [t, m.id + '.s' + l]) }),
+  do: (t, m, n) => ({ q: PLAY['d-' + m.id], line: said('d-' + m.id), o: some(t, m, n) }),
   bong: (t, m, n) => ({ q: t === 'vat' ? PLAY.bong : PLAY.bong2, line: said(t === 'vat' ? 'bong' : 'bong2'), top: `<span class="shadow" style="height:100%;aspect-ratio:1">${ART(m.id)}</span>`, o: some(t, m, n) }),
   dem: (t, m, n) => {
     const max = { 2: 5, 3: 8, 4: 10 }[n], k = +m.id, near = items.so.filter(x => +x.id <= max).sort((a, b) => Math.abs(a.id - k) - Math.abs(b.id - k) || Math.random() - .5).slice(0, n + 1);
     const w = k === 1 ? 44 : k === 2 ? 40 : k <= 4 ? 24 : k <= 6 ? 26 : k <= 8 ? 21 : 18;
-    return { q: PLAY['m-' + k], line: said('m-' + k), o: some(t, m, n, near).sort((a, b) => a.m.id - b.m.id), top: Array.from({ length: k }, () => `<button data-n style="width:${w}%;max-width:${k <= 2 ? 200 : k <= 4 ? 118 : 100}px" aria-label="Chạm để đếm">${ART(m.a)}</button>`).join(''), after: langs().map(l => [t, m.id + '.s' + l]) };
+    return { q: PLAY['m-' + k], line: said('m-' + k), o: some(t, m, n, near).sort((a, b) => a.m.id - b.m.id), top: Array.from({ length: k }, () => `<button data-n style="width:${w}%;max-width:${k <= 2 ? 200 : k <= 4 ? 118 : 100}px" aria-label="Chạm để đếm">${ART(m.a)}</button>`).join('') };
   },
   khac: (t, m, n) => { const x = shuffle(items[t].filter(y => y !== m))[0]; return { q: PLAY.khac, line: said('khac'), o: shuffle([{ m, ok: true }, ...Array.from({ length: n - 1 }, () => ({ m: x, ok: false }))]) } }
 };
@@ -370,7 +370,7 @@ function ask(first) {
     if (!miss && mem.miss[key]) { mem.miss[key]--; save() }
     lit(G.i); win(1);
     if (game === 'dua') { $('board').querySelector('.racer').style.setProperty('--at', (G.i + 1) / q.length); fx('vroom') }
-    await say([[0, right()], ['chung', (Math.random() < .5 ? 'ok1.' : 'ok2.') + l], ...(A.after || both(t, m.id))]);
+    await say([[0, right()], ['chung', (Math.random() < .5 ? 'ok1.' : 'ok2.') + l], ...both(t, m.id)]);
     if (me !== run) return; ++G.i < q.length ? ask() : finish(q.length, game === 'dua' && (mem.car || 'xedua'));
   };
   const skip = t !== 'vat' && (game === 'do' || game === 'bong'); // lời mở đầu chỉ nói về con vật
